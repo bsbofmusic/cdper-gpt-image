@@ -1,0 +1,5 @@
+/target/
+/vendor/cdper-gpt-image
+*.tgz
+.DS_Store
+npm-debug.log*

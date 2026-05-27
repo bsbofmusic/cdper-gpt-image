@@ -1,0 +1,40 @@
+{
+  "name": "cdper-gpt-image",
+  "version": "0.1.0",
+  "description": "ChatGPT web image generation CLI over Chrome DevTools Protocol",
+  "license": "MIT",
+  "author": "bsbofmusic",
+  "homepage": "https://github.com/bsbofmusic/cdper-gpt-image#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bsbofmusic/cdper-gpt-image.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bsbofmusic/cdper-gpt-image/issues"
+  },
+  "bin": {
+    "cdper-gpt-image": "bin/cdper-gpt-image.js"
+  },
+  "files": [
+    "bin/",
+    "postinstall.cjs",
+    "README.md",
+    "LICENSE",
+    "vendor/.gitkeep"
+  ],
+  "scripts": {
+    "build": "cargo build --release",
+    "test": "cargo test && CDPER_GPT_IMAGE_BIN=./target/release/cdper-gpt-image node bin/cdper-gpt-image.js --version",
+    "pack:dry": "npm pack --dry-run",
+    "postinstall": "node postinstall.cjs"
+  },
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
