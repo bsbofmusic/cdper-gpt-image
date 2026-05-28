@@ -13,6 +13,7 @@ const repo = 'cdper-gpt-image';
 const assetName = `cdper-gpt-image-v${version}-linux-x64`;
 const expectedSha256ByVersion = {
   '0.1.0': '5f1bcb66ffc9c6edd3a2ea3388cf9f4bda27b9ef591d15f1bb05ad83b01e6dc2',
+  '0.1.2': '2e5373c5f19f37535036b35d76435e0146faec15045e16bc1b9fc89abea7ff1f',
 };
 const expectedSha256 = expectedSha256ByVersion[version];
 const url = `https://github.com/${owner}/${repo}/releases/download/v${version}/${assetName}`;
