@@ -1,6 +1,6 @@
 {
   "name": "cdper-gpt-image",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "ChatGPT web image generation CLI over Chrome DevTools Protocol",
   "license": "MIT",
   "author": "bsbofmusic",

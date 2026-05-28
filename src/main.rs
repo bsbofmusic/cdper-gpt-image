@@ -741,17 +741,31 @@ fn wait_for_generated_image(
 ) -> Result<ImageStatus> {
     let start = Instant::now();
     let mut saw_stop = false;
+    let mut stop_disappeared_at: Option<Instant> = None;
     let mut last = image_status(page)?;
     while start.elapsed() < timeout {
         sleep(Duration::from_secs(2));
         last = image_status(page)?;
         if last.has_stop {
             saw_stop = true;
+            stop_disappeared_at = None; // reset if stop reappears
         }
         let latest = last.latest_src();
         let has_new = latest.is_some() && latest != baseline_src;
         if has_new && !last.has_stop && (saw_stop || start.elapsed() > Duration::from_secs(20)) {
             return Ok(last);
+        }
+        // Early exit: ChatGPT stopped but produced no image — wait 6s debounce then fail fast
+        if saw_stop && !last.has_stop && last.generated.is_empty() {
+            if stop_disappeared_at.is_none() {
+                stop_disappeared_at = Some(Instant::now());
+            }
+            if stop_disappeared_at.unwrap().elapsed() > Duration::from_secs(6) {
+                return Err(anyhow!(
+                    "ChatGPT stopped without generating any image (early exit after stop detected). tail={}",
+                    last.body_tail
+                ));
+            }
         }
     }
     Err(anyhow!("Timed out waiting for generated image. saw_stop={}, has_stop={}, generated_count={}, tail={}",saw_stop,last.has_stop,last.generated.len(),last.body_tail))
